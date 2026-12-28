@@ -1,0 +1,28 @@
+== fork handler against replay handler ==
+seed 1: reward 26, credits 3:-3 6:-2 9:-3 12:4
+  steps: fork 34, replay 60
+seed 2: reward 17, credits 3:-1 6:4 9:-3 12:-5
+  steps: fork 34, replay 60
+seed 3: reward 20, credits 3:-1 6:2 9:-1 12:5
+  steps: fork 34, replay 60
+seed 4: reward 27, credits 3:-1 6:-5 9:-4 12:-5
+  steps: fork 34, replay 60
+seed 5: reward 40, credits 3:1 6:-3 9:-4 12:5
+  steps: fork 34, replay 60
+seed 6: reward 26, credits 3:1 6:-2 9:-4 12:1
+  steps: fork 34, replay 60
+seed 7: reward 51, credits 3:-3 6:0 9:1 12:-1
+  steps: fork 34, replay 60
+seed 8: reward 47, credits 3:2 6:-3 9:-1 12:3
+  steps: fork 34, replay 60
+executed steps: fork 272, replay 480
+credits identical to replay: PASS 32 of 32
+forks that saw only their own writes: PASS 32 of 32
+
+== planted bug: sandbox handler outside the fork handler ==
+executed steps: fork 272, replay 480
+credits identical to replay: FAIL 0 of 32
+forks that saw only their own writes: FAIL 0 of 32
+
+== Python with explicit state copy ==
+rewards, credits and fork steps identical to Koka: PASS

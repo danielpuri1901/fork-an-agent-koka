@@ -3,7 +3,31 @@
 Fork a running agent with Koka effect handlers.
 At a chosen step, take the other action from the same state, finish that run too, and credit the step with the difference.
 
-**Work in progress, no results yet.**
+## Result
+
+**The fork handler ran 272 agent steps. Replay ran 480. All 32 step credits are identical.**
+That is 43% fewer steps, and it matches the number computed by hand before the first run.
+
+| | Fork handler | Replay (baseline) |
+|---|---|---|
+| Executed steps, 8 seeds | 272 | 480 |
+| Credits equal to replay | 32 of 32 | |
+| Forks that saw only their own writes | 32 of 32 | |
+
+With the two handler lines swapped, both checks fail for 0 of 32.
+The step count stays 272, so the count alone does not show this bug.
+
+All numbers come from [`results.txt`](results.txt), which CI makes again on every push.
+
+One seed, as a tree.
+The root run takes 12 steps.
+Each fork shares the steps before it and runs only the rest.
+
+```
+root   1 ── 2 ── 3 ── 4 ── 5 ── 6 ── 7 ── 8 ── 9 ── 10 ── 11 ── 12
+                 │              │              │               │
+forks            10 steps       7 steps        4 steps         1 step
+```
 
 ## The test, written before the first run
 
@@ -91,8 +115,14 @@ KOKA=/path/to/koka ./run.sh   # Koka 3.2.9, a C compiler, python3
 The script writes `results.txt`.
 It also swaps the two handler lines in a copy of the program and fails unless the checks catch that.
 CI runs the script and fails if `results.txt` differs from the committed file.
-The first run fails on this check because the file does not exist yet.
-Get it with `gh run download`, read it and commit it.
+
+## Limits
+
+- The agent is a seeded rule, not a language model.
+- The world is two integers. No file, process or network call is forked.
+- Each credit compares one run with one other run, under the same random draws. It is one sample, not an expected value.
+- We did not test how many forks a credit needs before its sign is reliable.
+- The saving depends on where the forks are. Later forks save more.
 
 ## Credits
 
