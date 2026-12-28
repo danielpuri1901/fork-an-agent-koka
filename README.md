@@ -121,7 +121,7 @@ CI runs the script and fails if `results.txt` differs from the committed file.
 - The agent is a seeded rule, not a language model.
 - The world is two integers. No file, process or network call is forked.
 - Each credit compares one run with one other run, under the same random draws. It is one sample, not an expected value.
-- We did not test how many forks a credit needs before its sign is reliable.
+- We did not test how many forks a credit needs before its sign is reliable. [how-many-forks](https://github.com/danielpuri1901/how-many-forks) measures that on a small Snake game: with 4 forks per side the sign was right for 65% of the decisive moves, and with 64 for 86%.
 - The saving depends on where the forks are. Later forks save more.
 
 ## Credits
