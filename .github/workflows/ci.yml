@@ -1,0 +1,29 @@
+name: ci
+on: [push]
+jobs:
+  results:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Koka 3.2.9
+        run: |
+          gcc --version | head -1
+          cmake --version | head -1
+          cd "$RUNNER_TEMP"
+          curl -fsSLO https://github.com/koka-lang/koka/releases/download/v3.2.9/koka-v3.2.9-linux-x64.tar.gz
+          echo "310459831a7c6fa6a0cd8e0e02d6b5b3b36441d5e7ce24168bda016cd2e95eee  koka-v3.2.9-linux-x64.tar.gz" | sha256sum -c
+          mkdir koka && tar -xzf koka-v3.2.9-linux-x64.tar.gz -C koka
+          echo "KOKA=$RUNNER_TEMP/koka/bin/koka" >> "$GITHUB_ENV"
+      - name: Build, run, plant the bug
+        run: ./run.sh
+      - name: results.txt must match the committed file
+        run: |
+          git ls-files --error-unmatch results.txt
+          git diff --exit-code results.txt
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: results
+          path: results.txt
+          if-no-files-found: ignore
