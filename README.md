@@ -1,5 +1,23 @@
 # fork-an-agent-koka
 
+**Finds out which steps of an AI agent's run mattered, without starting over each time.**
+
+To see if a step was good, you can go back to it, make the other choice, and compare how both runs end.
+The simple way starts the agent again from step 1 every time.
+This project goes on from the middle, so it repeats nothing.
+
+**Result:** 272 steps instead of 480, with the same answer for all 32 steps that it checked.
+
+**Why Koka:** Koka is a research language from Microsoft.
+A Koka function can stop and ask a question.
+The program can then go on twice, with two different answers.
+That is what this project needs, and the code of the agent stays simple.
+
+**Limit:** the agent is a simple rule, not a language model.
+
+<details>
+<summary>How to run it, all numbers, and how it was tested</summary>
+
 Fork a running agent with Koka effect handlers.
 At a chosen step, take the other action from the same state, finish that run too, and credit the step with the difference.
 
@@ -132,3 +150,5 @@ CI runs the script and fails if `results.txt` differs from the committed file.
 - The [effectful beam search example](https://basisresearch.github.io/effectful/beam_search_example.html) searches over choices in Python by rerunning the program from the start. That is our baseline.
 - [Pangolin](https://shangyit.me/_assets/files/lmpl2025-paper11.pdf) uses handlers and continuations to explore several language model outputs.
 - [handl](https://github.com/ChrisJDiMarco/handl) runs Python generator agents under swappable handlers, with fork and replay.
+
+</details>
