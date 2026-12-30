@@ -1,19 +1,15 @@
 # fork-an-agent-koka
 
-**Finds out which steps of an AI agent's run mattered, without starting over each time.**
+**Step-level credit assignment for agents with effect handlers (Koka)**
 
-To see if a step was good, you can go back to it, make the other choice, and compare how both runs end.
-The simple way starts the agent again from step 1 every time.
-This project goes on from the middle, so it repeats nothing.
+Credit assignment means finding out which step of a run decided the result.
+One method is a counterfactual rollout: go back to a step, take the other action, and compare the two results.
+Koka is a research language from Microsoft with effect handlers, which can pause a program and resume it twice.
+So a rollout starts in the middle of the run and does not repeat the steps before it.
 
-**Result:** 272 steps instead of 480, with the same answer for all 32 steps that it checked.
-
-**Why Koka:** Koka is a research language from Microsoft.
-A Koka function can stop and ask a question.
-The program can then go on twice, with two different answers.
-That is what this project needs, and the code of the agent stays simple.
-
-**Limit:** the agent is a simple rule, not a language model.
+I compared this with replaying every run from the start.
+It needed 272 steps instead of 480, and it gave the same credit for all 32 steps that I checked.
+The agent is a simple rule, not a language model.
 
 <details>
 <summary>How to run it, all numbers, and how it was tested</summary>
